@@ -1,13 +1,14 @@
 using System;
 using System.IO;
+using System.Collections;
 using UnityEngine;
 
 namespace RhythmCut
 {
     public sealed partial class AudioManager
     {
-        public string TrackTitle { get; private set; }
-        public string TrackArtist { get; private set; }
+        public string TrackTitle { get; private set; } = "Rhythm Cut";
+        public string TrackArtist { get; private set; } = "";
 
         public void LoadSong(Action<Beatmap, bool> ready)
         {
@@ -29,15 +30,32 @@ namespace RhythmCut
                     if (line.Trim() == "Version:Practice") practice = true;
                 }
             }
-            map = new Beatmap(chart.text, (double)music.clip.samples / music.clip.frequency);
-            if (!practice && music.clip.loadState == AudioDataLoadState.Loaded)
+            StartCoroutine(PrepareTrack(chart, practice, ready));
+        }
+
+        IEnumerator PrepareTrack(TextAsset chart, bool practice, Action<Beatmap, bool> ready)
+        {
+            // Web Audio decodes asynchronously, even when the asset is preloaded.
+            var clip = music.clip;
+            if (clip.loadState == AudioDataLoadState.Unloaded) clip.LoadAudioData();
+            double timeout = Time.realtimeSinceStartupAsDouble + 45;
+            while (clip.loadState != AudioDataLoadState.Loaded || !(clip.length > 0))
             {
+                if (clip.loadState == AudioDataLoadState.Failed || Time.realtimeSinceStartupAsDouble >= timeout)
+                {
+                    Debug.LogError("Audio decoding failed for " + TrackTitle);
+                    yield break;
+                }
+                yield return null;
+            }
+            map = new Beatmap(chart.text, clip.length);
 #if !UNITY_WEBGL || UNITY_EDITOR
-                var clip = music.clip;
+            if (!practice)
+            {
                 map.Shift(BeatAlignment.Measure(map, clip.frequency, clip.channels,
                     (data, start) => clip.GetData(data, start)));
-#endif
             }
+#endif
             Debug.Log($"Track ready: {TrackTitle} / {TrackArtist} ({map.Length:F2}s)");
             ready(map, practice);
         }
