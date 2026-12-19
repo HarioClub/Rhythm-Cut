@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rhythm Cut</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#192e3d;color:#192e3d;font:600 16px system-ui,sans-serif}
+main,section{position:fixed;inset:0;display:grid;place-items:center}
+canvas{width:min(100vw,177.777778vh);height:min(100vh,56.25vw);background:#fff8e9;outline:none;touch-action:none}
+section{background:#fff8e9;text-align:center}
+section[hidden]{display:none}
+i{display:block;margin:auto;width:100px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff8e9 3%,#ef603d 4% 26%,transparent 27%),repeating-radial-gradient(#192e3d 0 4px,#304457 5px 6px);box-shadow:7px 7px #93e2c2}
+h1{font-size:clamp(30px,5vw,60px);font-weight:950;letter-spacing:-.06em;line-height:1;margin:30px 0}
+button{border:3px solid #192e3d;border-radius:12px;padding:12px 30px;background:#ef603d;box-shadow:0 4px #192e3d;color:#fff8e9;font:inherit;cursor:pointer}
+button:disabled{background:#17665b;cursor:progress}p{color:#506668;font-size:14px}
+</style></head>
+<body>
+<main><canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="리듬컷"></canvas></main>
+<section id="gate"><div><i></i><h1>RHYTHM CUT</h1><button id="play" disabled>불러오는 중</button><p id="hint">마우스로 음반을 가로질러 박자에 맞춰 자르세요.</p></div></section>
+<script src="Build/{{{ LOADER_FILENAME }}}"></script>
+<script>
+const canvas=document.getElementById('unity-canvas'),gate=document.getElementById('gate'),play=document.getElementById('play'),hint=document.getElementById('hint');
+const cfg={dataUrl:"Build/{{{ DATA_FILENAME }}}",frameworkUrl:"Build/{{{ FRAMEWORK_FILENAME }}}",codeUrl:"Build/{{{ CODE_FILENAME }}}",
+companyName:{{{ JSON.stringify(COMPANY_NAME) }}},productName:{{{ JSON.stringify(PRODUCT_NAME) }}},productVersion:{{{ JSON.stringify(PRODUCT_VERSION) }}},
+devicePixelRatio:Math.min(1.5,window.devicePixelRatio||1),onQuit:()=>{gate.hidden=false;play.textContent='다시 시작';play.onclick=()=>location.reload()}};
+createUnityInstance(canvas,cfg,p=>play.textContent='불러오는 중 '+Math.floor(p*100)+'%').then(instance=>{
+ play.textContent='소리 켜고 시작';play.disabled=false;
+ play.onclick=()=>{gate.hidden=true;canvas.focus();instance.SendMessage('GameManager','StartWebPreview')};
+}).catch(e=>{play.textContent='다시 시도';play.disabled=false;play.onclick=()=>location.reload();hint.textContent=String(e)});
+</script></body></html>
