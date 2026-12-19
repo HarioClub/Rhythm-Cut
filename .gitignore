@@ -136,3 +136,14 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Keep personal recordings, album art and local test builds out of this project.
+/Assets/StreamingAssets/Song/
+/Assets/StreamingAssets/Song.meta
+/Assets/Resources/Music/*.mp3
+/Assets/Resources/Music/*.mp3.meta
+/Assets/Resources/WebBands.bytes*
+/Assets/Art/BadGuy*.png*
+/Assets/RhythmCut/Art/Albums/BadGuy*.png*
+/Build/
+/*.web
