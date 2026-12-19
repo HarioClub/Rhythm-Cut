@@ -2,11 +2,15 @@
 
 마우스로 음반을 자르는 2D 리듬 게임입니다. 음반과 수축하는 원이 겹칠 때 마우스를 가로지르면 됩니다. 마우스 버튼은 누르지 않아도 됩니다.
 
-[플레이 시연 영상](https://youtu.be/nN8xMRmVyFc)
+## 🎮 바로 플레이
+
+**[리듬 컷 웹에서 플레이하기](https://harioclub.github.io/Rhythm-Cut/)**　·　[플레이 시연 영상](https://youtu.be/nN8xMRmVyFc)
+
+PC에서 Chrome이나 Edge로 링크를 열고 **소리 켜고 시작**을 누르세요. NORMAL 또는 REMIX를 선택한 뒤 **플레이**를 누르면 네 박의 카운트 후 게임이 시작됩니다.
 
 수록곡은 Billie Eilish의 **bad guy**입니다. 시연 영상과 같은 채보를 플레이할 수 있습니다. 공개 프로젝트의 음반 표지는 리듬 컷의 레코드 그래픽으로 구성했습니다.
 
-## 실행
+## Unity에서 실행
 
 1. Unity Hub에서 저장소의 루트 폴더를 추가하고 Unity `6000.3.25f1`으로 엽니다.
 2. `Assets/Scenes/RhythmCut.unity`를 열고 Play를 누릅니다.
